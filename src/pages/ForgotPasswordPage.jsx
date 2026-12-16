@@ -45,10 +45,7 @@ const ForgotPasswordPage = () => {
          data-font-theme={fontTheme}
          className="min-h-screen bg-app-login-bg flex justify-center
                     items-center">
-        <button type="button"
-                 onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-                 className="absolute top-4 right-4 z-10 px-3 py-2 rounded-lg bg-app-background 
-                 text-app-bright-text border border-app-border"> Тема</button>
+      
         <section className=" relative flex flex-col gap-4 w-[343px] md:w-[522px] lg:w-[540px]
                          bg-app-background rounded-xl  border border-app-border
                          py-10 px-4 md:px-8 md:py-12 lg:px-12 text-preset-5 text-app-bright-text ">
