@@ -6,13 +6,13 @@ import LockIcon from "./icons/LockIcon.jsx";
 import LogoutIcon from "./icons/LogoutIcon.jsx";
 import ChevronRightIcon from "./icons/ChevronRightIcon.jsx";
 import MobileNavigation from "./MobileNavigation.jsx";
+import { useAuth } from "../contex/AuthContext.jsx";
 
 
 const SettingMenu = () => {
 
 const { theme } = useTheme();
-// const {fontTheme, setFontTheme,} = useTheme();
-
+const { handleLogout } = useAuth();
     return(
         <section className="flex flex-col  gap-4 pt-6 px-4 md:px-8 flex-1  
                             h-full min-h-0 w-full overflow-hidden ">
@@ -69,14 +69,15 @@ const { theme } = useTheme();
                </li>
 
                 <li>
-               <Link to="/logout"
-               className="group flex justify-between py-[9.5px] lg:p-2 hover:bg-app-hover-bg rounded-lg hover:text-app-bright-text">
+               <button    type="button"
+                          onClick={handleLogout}  
+                          className="group flex justify-between py-[9.5px] lg:p-2 hover:bg-app-hover-bg rounded-lg hover:text-app-bright-text">
                      <div className="flex gap-2">
                         <LogoutIcon />
                        <p>Logout </p>
                      </div>
                     <ChevronRightIcon className="text-app-text w-5 ml-auto opacity-0 transition-opacity group-hover:opacity-100" />
-               </Link>
+               </button>
                </li>
            </ul>
          

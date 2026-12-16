@@ -6,7 +6,7 @@ import ArchiveIcon from "./icons/ArchiveIcon.jsx";
 import TagIcon from "./icons/TagIcon.jsx";
 
 
-const Sidebar = ({ className, notes }) => {
+const Sidebar = ({ className, notes, onResetSearch }) => {
 
 
    const { theme } = useTheme();
@@ -28,6 +28,7 @@ const Sidebar = ({ className, notes }) => {
           <div className="flex flex-col gap-1  border-b  border-app-border ">
             
              <Link  to="/" 
+                   onClick={onResetSearch}
                    className="group flex items-center px-3 py-[10px] gap-2 
                               hover:bg-app-hover-bg rounded-lg 
                               hover:text-app-bright-text" >

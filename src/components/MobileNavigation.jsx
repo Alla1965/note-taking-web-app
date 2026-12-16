@@ -11,11 +11,10 @@ import NotesList from "./NotesList.jsx";
 const MobileNavigation = ({ className }) => {
 
 const { theme } = useTheme();
-// const {fontTheme, setFontTheme,} = useTheme();
 
   return (
     <nav className="border-t  border-app-border 
-                    shadow-[var(--app-shadow)] lg:hidden">
+                    shadow-[var(--app-shadow)] shrink-0 lg:hidden">
         
         <ul className="flex py-3 text-app-text-button text-preset-6 w-full 
                        divide-x divide-app-border">

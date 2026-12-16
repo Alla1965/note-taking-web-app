@@ -2,6 +2,7 @@ import { useNavigate} from "react-router-dom";
 import DeleteIcon from "../components/icons/DeleteIcon.jsx"
 import ArchiveIcon from "../components/icons/ArchiveIcon.jsx"
 import ArrowLeftIcon from "../components/icons/ArrowLeftIcon.jsx"
+import RestoreIcon from "../components/icons/RestoreIcon.jsx"
 
 const EditorNav = ({onSave, isSaving, onDelete, onRestore, onArchive, isCreating}) => {
 
@@ -39,7 +40,8 @@ const EditorNav = ({onSave, isSaving, onDelete, onRestore, onArchive, isCreating
                     <button onClick={onRestore ? onRestore : onArchive}
                          type="button"
                          aria-label="Archive note">
-                        <ArchiveIcon className="w-[18px] h-[18px]" />
+                         {onRestore ? <RestoreIcon className="w-[18px] h-[18px]"/> : <ArchiveIcon className="w-[18px] h-[18px]"/>}   
+                      
                     </button>  
             </li>
             </>)}

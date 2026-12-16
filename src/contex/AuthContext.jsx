@@ -27,13 +27,20 @@ export const AuthProvider = ({ children }) => {
                   
       }, []);
 
-      useEffect(() => { 
-      
+       const handleLogout = async () => {
+          try {
+            const { error } = await supabase.auth.signOut();
+                        
+            if (error) throw error;
+            setSession(null)}
             
-      }, [session, loading]);
+            catch (error) {console.error("Logout error:", error.message);
+             }
+          
+              }
 
     return (
-    <AuthContext.Provider value={{ session, loading,  user }}>
+    <AuthContext.Provider value={{ session, loading,  user, handleLogout }}>
       {children}
     </AuthContext.Provider>
   );

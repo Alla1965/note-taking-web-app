@@ -1,6 +1,6 @@
 import ArchiveIcon from "./icons/ArchiveIcon.jsx";
 import DeleteIcon from "./icons/DeleteIcon.jsx";
-
+import RestoreIcon from "./icons/RestoreIcon.jsx";
 
 const NoteActions = ({ className, onDelete, onArchive, onRestore }) => {
 
@@ -13,7 +13,9 @@ const NoteActions = ({ className, onDelete, onArchive, onRestore }) => {
                 onClick = {onRestore ? onRestore: onArchive}
                 className="flex items-center gap-2 text-app-bright-text py-4 pl-5
                         border border-app-border rounded-lg  hover:bg-app-hover-bg hover:text-app-bright-text">
-        <ArchiveIcon className=" w-5 " />
+
+        {onRestore ? <RestoreIcon className="w-[18px] h-[18px]"/> : <ArchiveIcon className="w-[18px] h-[18px]"/>}   
+        {/* <ArchiveIcon className=" w-5 " /> */}
         <span> {onRestore ? "Restore Note": "Archive Note"}</span>
         </button>
 

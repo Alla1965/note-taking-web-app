@@ -99,6 +99,7 @@
   --color-app-bright-text: var(--app-bright-text);
   --color-app-hover-bg: var(--app-hover-bg);
   --color-app-login-bg: var(--app-login-bg);
+  --color-app-modal-bg: var(--app-modal-bg);
   --color-app-border: var(--app-border);
   --color-app-editor-text: var(--app-editor-text);
   --color-app-text-button: var(--app-text-button);
@@ -119,6 +120,7 @@
   --app-bright-text: var(--color-neutral-950);
   --app-hover-bg: var(--color-neutral-100);
   --app-login-bg: var(--color-neutral-100);
+  --app-modal-bg: var(--color-neutral-100);
   --app-border: var(--color-neutral-300);
   --app-editor-text: var(--color-neutral-800);
   --app-text-button: var(--color-neutral-600);
@@ -139,6 +141,7 @@
   --app-bright-text: var(--color-neutral-0);
   --app-hover-bg: var(--color-neutral-800);
   --app-login-bg: var(--color-neutral-700);
+  --app-modal-bg: var(--color-neutral-500);
   --app-border: var(--color-neutral-600);
   --app-editor-text: var(--color-neutral-100);
   --app-text-button: var(--color-neutral-400);

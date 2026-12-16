@@ -1,16 +1,11 @@
 import {Link } from "react-router-dom";
 import { useState } from "react";
 import { useTheme } from "../contex/ThemeContext.jsx";
-
-
 import ArrowLeftIcon from "../components/icons/ArrowLeftIcon.jsx"
-
 import FontSansSerifIcon from "./icons/FontSansSerifIcon.jsx";
 import FontSerifIcon from "./icons/FontSerifIcon.jsx";
 import FontMonospaseIcon from "./icons/FontMonospaseIcon.jsx";
 import MobileNavigation from "./MobileNavigation.jsx";
-
-
 
 const FontTheme = () => {
 
@@ -20,11 +15,9 @@ const [selectedFont, setSelectedFont] =  useState(fontTheme);
 const applyFont = () => {setFontTheme(selectedFont);
 };
 
-
-
     return(
         <section className="flex flex-col gap-4 
-                            h-full min-h-0 w-full  ">
+                            h-full min-h-0 w-full overflow-hidden ">
            
             <img className="flex object-contain object-left bg-app-hover-bg w-full
                          h-[54px] px-4 py-[13px]
@@ -33,7 +26,7 @@ const applyFont = () => {setFontTheme(selectedFont);
                 alt="Notes"
                  /> 
 
-      <div className="flex flex-col pt-6 px-4 md:px-8 gap-5"> 
+      <div className="flex flex-col flex-1 pt-6 px-4 md:px-8 gap-5 overflow-y-auto"> 
 
              <div className="flex flex-col lg:hidden ">  
             <Link className="flex items-center gap-1 w-20 mb-3"
@@ -157,7 +150,7 @@ const applyFont = () => {setFontTheme(selectedFont);
              </button>
             </div>
  
-       <div className="mt-auto shrink-0">
+       <div className="shrink-0">
          <MobileNavigation />
        </div>
 

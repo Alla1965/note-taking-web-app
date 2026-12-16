@@ -3,9 +3,10 @@ import {useTheme} from "../contex/ThemeContext.jsx"
 import { Outlet } from "react-router-dom";
 import SettingMenu from "../components/SettingMenu.jsx"
 import ColorTheme from "../components/ColorTheme.jsx"
+import {useAuth} from "../contex/AuthContext.jsx"
 
 const SettingPage = () => {
-   //  const {fontTheme, setFontTheme,} = useTheme();
+  
     const location=useLocation();
     const isDetailOpen = location.pathname !== "/setting";
     
@@ -14,7 +15,7 @@ const SettingPage = () => {
 <div className=" lg:grid lg:grid-cols-[258px_minmax(0,1fr)] h-full min-h-0">
    
     <div className={`h-full
-min-h-0 ${isDetailOpen ? "hidden lg:block" : "block"} `}>
+                   min-h-0 ${isDetailOpen ? "hidden lg:block" : "block"} `}>
       <SettingMenu /> 
     </div>
 

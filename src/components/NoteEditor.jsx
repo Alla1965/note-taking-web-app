@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useOutletContext, Link } from "react-router-dom";
 import { useState } from "react";
 import {useTheme} from "../contex/ThemeContext.jsx";
 import TagIcon from "./icons/TagIcon.jsx";
@@ -6,6 +6,9 @@ import ClockIcon from "./icons/ClockIcon.jsx";
 import MobileNavigation from "./MobileNavigation.jsx";
 import EditorNav from "./EditorNav.jsx";
 import { supabase } from "../lib/supabaseClient.js";
+import CheckmarkIcon from "../components/icons/CheckmarkIcon.jsx"
+import StatusIcon from "./icons/StatusIcon.jsx";
+import CrossIcon from "./icons/CrossIcon.jsx";
 
 const NoteEditor = ({ note, isCreating, className, onNoteUpdated, 
                      onNoteCreated, onDelete, onRestore, onArchive, availableTags = [] }) => {
@@ -18,6 +21,8 @@ const NoteEditor = ({ note, isCreating, className, onNoteUpdated,
    const [saveError, setSaveError] = useState("");
    const navigate=useNavigate();
    const { theme } = useTheme();
+   const { toast, setToast } = useOutletContext();
+
 
    const handleTagKeyDown = (event) => {
    if (event.key !== "Enter") return;
@@ -25,7 +30,9 @@ const NoteEditor = ({ note, isCreating, className, onNoteUpdated,
    const newTag = tagDraft.trim();
    if (!newTag) return;
    const alreadyExists = selectedTags.some(tag => tag.toLowerCase() === newTag.toLowerCase());
-   if (!alreadyExists) setSelectedTags(previous => [...previous, newTag]);
+   if (!alreadyExists) {setSelectedTags(previous => [...previous, newTag]);
+                        setToast({message: "Tag added successfully!"})                 
+   };
    setTagDraft("");
    }
 
@@ -35,7 +42,8 @@ const NoteEditor = ({ note, isCreating, className, onNoteUpdated,
       const existingTag = availableTags.find(tag => tag.toLowerCase() === value.trim().toLowerCase());
       if (existingTag && !selectedTags.includes(existingTag)) {
           setSelectedTags(previous => [...previous, existingTag]);
-       setTagDraft("");}}
+          setToast({message: "Tag added successfully!"});
+         setTagDraft("");}}
 
       const  handleSave = async(event) => { 
          event.preventDefault();
@@ -52,14 +60,20 @@ const NoteEditor = ({ note, isCreating, className, onNoteUpdated,
                      {const newNote = {title: title.trim(),content: content,user_id: data.user.id, tags: tags};
                       const insertResult = await  supabase.from("notes").insert(newNote).select().single();   
                        if (insertResult.error) { setSaveError(insertResult.error.message); return; }
+
+                        setToast({message:"Note saved successfully!"});
+
                       onNoteCreated(insertResult.data);
-                     //  insertResult.data.id;
+                    
                   }
                      else 
                      { const updatedNote={title: title.trim(),content: content,
                         lastEdited: new Date().toISOString(), tags: tags};
                        const updateResult = await  supabase.from("notes").update(updatedNote).eq("id", note.id); 
                           if (updateResult.error) { setSaveError(updateResult.error.message); return; }
+
+                            setToast({message:"Note saved successfully!"});
+
                           onNoteUpdated({ ...updatedNote, id: note.id });
                            }} 
                     
@@ -71,6 +85,11 @@ const NoteEditor = ({ note, isCreating, className, onNoteUpdated,
                        finally {setIsSaving(false)}
 
             } ;
+
+            const handleTagRemove= (tagToRemove)  => { 
+                  setSelectedTags(previous =>previous.filter(tag => tag !== tagToRemove))
+                  setToast({message:"Tag removed successfully!"});
+            }
   
     return ( 
      
@@ -79,29 +98,28 @@ const NoteEditor = ({ note, isCreating, className, onNoteUpdated,
                              border-r  border-app-border h-full min-h-0
                              overflow-hidden ${className} bg-app-hover-bg`}> 
 
-             <img className="flex object-contain object-left  w-full
+              <img className="flex object-contain object-left  w-full
                          h-[54px] px-4 py-[13px]
                           md:h-[74px] md:px-8 md:py-[23px] lg:hidden "
                   src={theme === "dark" ? "/logo-dark.svg" : "/logo-light.svg"}
                   alt="Notes"/> 
 
-          <div className={`w-full min-w-0 flex flex-col  bg-app-background
-                             gap-4 py-5 px-4 md:py-6 md:px-8 lg:py-5 lg:px-6  
-                             border-r  border-app-border h-full min-h-0 rounded-t-lg
-                             overflow-hidden ${className}`}>
+      <div className={`w-full min-w-0 flex flex-col  bg-app-background
+                       gap-4 py-5 px-4 md:py-6 md:px-8 lg:py-5 lg:px-6  
+                        border-r  border-app-border h-full min-h-0 rounded-t-lg
+                       overflow-hidden`}>
           <EditorNav onDelete={onDelete} 
                      onSave={handleSave}  
                      isSaving={isSaving}
                      onRestore={onRestore}
                      onArchive={onArchive}
-                     isCreating={isCreating}
-                     />
+                     isCreating={isCreating}/>
           
                  <input placeholder="Enter a title…" 
                         value={title}
                         onChange={(event) => setTitle(event.target.value)}
                         className="text-preset-1 text-app-bright-text
-                            placeholder:text-app-bright-text"/>
+                                    placeholder:text-app-bright-text"/>
               
 
           <ul className="flex flex-col text-preset-5 text-app-bright-text">
@@ -115,10 +133,21 @@ const NoteEditor = ({ note, isCreating, className, onNoteUpdated,
                 </div>
 
                 <div className="flex flex-1 flex-wrap items-center gap-1">
-               {selectedTags.length > 0 && (
-               <div className="flex flex-wrap gap-1">
-                {selectedTags.map((tag) => (<span key={tag} className="bg-app-surface text-app-bright-text rounded-sm px-1.5 py-0.5">{tag}</span>))}
-               </div>)}
+                     {selectedTags.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                     {selectedTags.map((tag,index) =>
+                      (<span key={tag} 
+                             className=" text-app-bright-text rounded-sm px-1.5 py-0.5">
+                               <button type="button"
+                                       aria-label="Remove tag"
+                                       onClick={() => handleTagRemove(tag)} >
+                                          
+                                 < CrossIcon className="w-3 h-3 mr-2"/>  
+                               </button>
+                              {tag} {index < selectedTags.length - 1 ? ", " : ""}
+                              </span>))}
+                </div>)}
+
                 <input list="available-tags"
                        value={tagDraft}
                        onChange={handleTagChange}
@@ -130,13 +159,22 @@ const NoteEditor = ({ note, isCreating, className, onNoteUpdated,
                                  : "leading-6 text-preset-5 p-0 border-0 h-6 min-w-[120px] flex-1 bg-transparent outline-none  placeholder:text-neutral-400"} />
 
                  <datalist id="available-tags">
-                  {availableTags.map(tag => <option key={tag} value={tag} />)}
-                </datalist>
+                  {availableTags.map(tag => <option key={tag} value={tag}/>)}
+                 </datalist>
    
                 </div>
                
             </li>
-
+            
+            {note?.isArchived && (
+               <li className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5 w-[115px] py-1 shrink-0">
+                  <StatusIcon /> 
+                   </div>
+                   {/* <div className=""></div> */}
+                  <p>Archived</p> </li>
+               
+               )}
             <li className="flex gap-1.5 border-b border-app-border pb-4">
                 <div className="flex w-[115px] items-center py-1 gap-1.5 shrink-0">
                    <ClockIcon />
@@ -188,7 +226,8 @@ const NoteEditor = ({ note, isCreating, className, onNoteUpdated,
 
            <MobileNavigation />
            </div>
-</section>
+
+  </section>
     
        
          );

@@ -14,7 +14,6 @@ export const ThemeProvider = ({ children }) => {
 
     const [systemTheme, setSystemTheme] =useState(getSystemTheme);
 
-    // Наблюдение за изменениями системной темы   
     useEffect(() => {
                        const mediaQuery=window.matchMedia("(prefers-color-scheme: dark)")
                             
